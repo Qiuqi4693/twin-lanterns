@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app" aria-label="Twin Lanterns spot the difference game">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="lamp left"></span><span class="lamp right"></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference · 双灯找不同</p>
+      </div>
+    </div>
+    <div id="level-chip">
+      <span id="level-kicker">Level 1 of 5</span>
+      <strong id="level-name">Lantern Harbor</strong>
+    </div>
+    <div id="stats" aria-label="Game statistics">
+      <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span>Streak</span><strong id="streak">×1</strong></div>
+      <div class="stat time"><span>Time</span><strong id="clock">3:00</strong></div>
+      <div class="stat remain"><span>Remaining</span><strong id="remaining">7 left</strong></div>
+    </div>
+    <nav id="actions" aria-label="Game actions">
+      <button id="hint-btn" type="button">✦ Hint <b id="hints">3</b></button>
+      <button id="pause-btn" type="button">❚❚ Pause</button>
+      <button id="sound-btn" type="button" aria-pressed="true">♪ Sound</button>
+      <button id="menu-btn" type="button">☰ Levels</button>
+    </nav>
+  </header>
+
+  <section id="progress-row" aria-label="Progress">
+    <div id="found-dots" aria-label="Differences found"></div>
+    <div id="time-track"><div id="time-fill"></div></div>
+    <p id="message" role="status">Find every difference between the twin pictures. Click either side!</p>
+  </section>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-sub">left picture</span></figcaption>
+      <canvas id="panel-left" width="600" height="480" tabindex="0" aria-label="Original picture. Use arrow keys to move the ring and Enter to mark a difference."></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag twin">Twin</span><span class="panel-sub">right picture</span></figcaption>
+      <canvas id="panel-right" width="600" height="480" tabindex="0" aria-label="Twin picture. Use arrow keys to move the ring and Enter to mark a difference."></canvas>
+    </figure>
+  </section>
+
+  <footer id="helpbar">
+    <span><b>Mouse</b> click a difference</span>
+    <span><b>← ↑ ↓ → / WASD</b> move ring</span>
+    <span><b>Enter</b> mark · <b>Tab</b> switch picture</span>
+    <span><b>H</b> hint · <b>P</b> pause · <b>M</b> sound</span>
+    <span class="help-note">Wrong taps cost 3 seconds. Quick finds build your streak.</span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <section id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <p id="overlay-kicker">Twin Lanterns</p>
+      <h2 id="overlay-title">Two pictures. Tiny secrets.</h2>
+      <p id="overlay-text"></p>
+      <div id="level-grid"></div>
+      <div id="overlay-actions"></div>
+      <p id="overlay-foot"></p>
+    </section>
+  </div>
+</main>
+<script src="src/helpers.js"></script>
+<script src="src/scene-harbor.js"></script>
+<script src="src/scene-bakery.js"></script>
+<script src="src/scene-camp.js"></script>
+<script src="src/scene-greenhouse.js"></script>
+<script src="src/scene-snow.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/renderer.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
